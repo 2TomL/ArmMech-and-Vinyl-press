@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRESS UNIT 04 — ArmMech</title>
+  <meta name="description" content="ArmMech vinylpers: een 3D-model van een hydraulische persmachine met transferarm.">
+  <style>
+    :root { --amber: #ffb454; --amber-dim: #a8742f; --green: #7dffae; --bg: #040506; }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; background: var(--bg); overflow: hidden; }
+    body { font: 12px/1.5 "Cascadia Mono", "Consolas", ui-monospace, monospace; color: var(--amber); letter-spacing: .08em; text-transform: uppercase; }
+    #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    #gl:active { cursor: grabbing; }
+
+    /* terminal-achtige interface */
+    #ui { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 0 6px #ffb45466; }
+    #ui > * { position: absolute; }
+    .title { top: 18px; left: 22px; }
+    .title b { display: block; font-size: 15px; letter-spacing: .22em; font-weight: 600; }
+    .title span { color: var(--amber-dim); font-size: 11px; }
+    .back { top: 18px; right: 22px; pointer-events: auto; color: var(--amber); text-decoration: none; border: 1px solid #ffb45455; padding: 4px 10px; background: #0b0a06aa; }
+    .back:hover { background: #ffb45422; }
+
+    .readout { top: 76px; right: 22px; min-width: 230px; border: 1px solid #ffb45440; background: #0a0905b8; padding: 10px 14px; backdrop-filter: blur(2px); }
+    .readout div { display: flex; justify-content: space-between; gap: 22px; }
+    .readout dt { color: var(--amber-dim); }
+    .readout .state { color: var(--green); text-shadow: 0 0 8px #7dffae66; }
+    .bar { height: 4px; margin: 6px 0 2px; background: #1a1409; position: relative; }
+    .bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+
+    .controls { bottom: 20px; left: 22px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
+    .controls button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--amber); background: #0b0a06cc; border: 1px solid #ffb45455; padding: 6px 11px; cursor: pointer; }
+    .controls button:hover { background: #ffb45426; }
+    .controls button[aria-pressed="true"] { background: #ffb454; color: #120c02; text-shadow: none; }
+    .hint { bottom: 24px; right: 22px; color: var(--amber-dim); font-size: 10.5px; text-align: right; }
+
+    #boot { position: fixed; inset: 0; display: grid; place-content: center; gap: 10px; text-align: center; background: var(--bg); z-index: 10; transition: opacity .8s; }
+    #boot.is-done { opacity: 0; pointer-events: none; }
+    #boot b { font-size: 16px; letter-spacing: .3em; }
+    #boot-msg::after { content: "_"; animation: blink 1s steps(2) infinite; }
+    #boot.is-error #boot-msg::after { content: ""; }
+    #boot.is-error { color: #ff6a4a; }
+    #boot small { color: var(--amber-dim); max-width: 60ch; text-transform: none; letter-spacing: .04em; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* subtiele scanlines over alles */
+    body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+      background: repeating-linear-gradient(0deg, #0000 0 2px, #00000026 2px 3px); mix-blend-mode: multiply; }
+
+    @media (max-width: 720px) { .readout { top: auto; bottom: 70px; right: 12px; min-width: 190px; } .hint { display: none; } }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="gl" aria-label="3D-model van een vinylpers met transferarm"></canvas>
+
+  <div id="ui">
+    <div class="title"><b>ARMMECH // PRESS UNIT 04</b><span>Vinyl stamping line · 12" LP · cyclus 30 s</span></div>
+    <a class="back" href="index.html">← ArmMech</a>
+
+    <dl class="readout" aria-live="off">
+      <div><dt>Status</dt><dd class="state" id="r-state">—</dd></div>
+      <div><dt>Persdruk</dt><dd id="r-press">0 psi</dd></div>
+      <div><dt>Plaattemp.</dt><dd id="r-temp">38 °C</dd></div>
+      <div><dt>Geperst</dt><dd id="r-count">0</dd></div>
+      <div class="bar" aria-hidden="true"><i id="r-bar"></i></div>
+      <div><dt>Cyclus</dt><dd id="r-time">00.0 / 30 s</dd></div>
+    </dl>
+
+    <div class="controls">
+      <button data-cam="overview" aria-pressed="true">1 Overzicht</button>
+      <button data-cam="press">2 Pers</button>
+      <button data-cam="arm">3 Arm</button>
+      <button data-cam="control">4 Besturing</button>
+      <button id="b-speed">Snelheid 1×</button>
+      <button id="b-pause" aria-pressed="false">Pauze</button>
+      <button id="b-sound" aria-pressed="false">Geluid</button>
+    </div>
+    <div class="hint">slepen = camera · scrollen = zoom<br>spatie = pauze · 1–4 = camera</div>
+  </div>
+
+  <div id="boot"><b>ARMMECH // PRESS UNIT 04</b><span id="boot-msg">Initialiseren</span><small id="boot-detail"></small></div>
+
+  <script src="press-tex.js"></script>
+  <script src="press.js"></script>
+</body>
+</html>
