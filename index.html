@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home — ArmMech</title>
+  <meta name="description" content="ArmMech bouwt zware 6-assige industriële robotarmen voor lassen, palletiseren en precisiemontage.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Naar de inhoud</a>
+
+  <!-- ===== Navigatie: mechanische panelen ===== -->
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="ArmMech — naar home">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M20 8 L20 20 L30 27" fill="none" stroke="#ff7a1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="20" cy="20" r="4" fill="#ff7a1a"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">ARM<b>MECH</b></span>
+        <small>Industrial Robotics</small>
+      </span>
+    </a>
+
+    <nav class="panel-nav" aria-label="Hoofdnavigatie">
+      <a class="panel" href="#home" data-view="home">
+        <span class="panel__led" aria-hidden="true"></span>
+        <span class="panel__label">Home</span>
+        <span class="panel__window" aria-hidden="true">S01<span class="panel__shutter"></span></span>
+      </a>
+      <a class="panel" href="#systemen" data-view="systemen">
+        <span class="panel__led" aria-hidden="true"></span>
+        <span class="panel__label">Systemen</span>
+        <span class="panel__window" aria-hidden="true">S02<span class="panel__shutter"></span></span>
+      </a>
+      <a class="panel" href="#technologie" data-view="technologie">
+        <span class="panel__led" aria-hidden="true"></span>
+        <span class="panel__label">Technologie</span>
+        <span class="panel__window" aria-hidden="true">S03<span class="panel__shutter"></span></span>
+      </a>
+      <a class="panel" href="#contact" data-view="contact">
+        <span class="panel__led" aria-hidden="true"></span>
+        <span class="panel__label">Contact</span>
+        <span class="panel__window" aria-hidden="true">S04<span class="panel__shutter"></span></span>
+      </a>
+      <a class="panel" href="press.html" data-view="pers">
+        <span class="panel__led" aria-hidden="true"></span>
+        <span class="panel__label">Pers</span>
+        <span class="panel__window" aria-hidden="true">S05<span class="panel__shutter"></span></span>
+      </a>
+    </nav>
+
+    <button class="snd" type="button" aria-pressed="false" title="Geluid aan/uit">
+      <span class="snd__icon" aria-hidden="true"></span>
+      <span class="sr">Geluid</span>
+    </button>
+  </header>
+
+  <!-- ===== Pantserdeuren (paginawissel) ===== -->
+  <div class="doors" aria-hidden="true">
+    <div class="door door--l"></div>
+    <div class="door door--r"></div>
+    <div class="doors__lock">
+      <div class="lock__ring"><span class="lock__spin"></span><span class="lock__idx">01</span></div>
+      <p class="lock__label">Toegang</p>
+    </div>
+    <div class="steam"></div>
+  </div>
+
+  <main id="main">
+
+    <!-- ===== 01 HOME ===== -->
+    <section class="view" id="home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow reveal"><span class="led"></span> Systeem actief · 6-assige industriële robotarmen</p>
+          <h1 id="home-title" class="reveal">Precisie met <em>brute kracht.</em></h1>
+          <p class="lead reveal">
+            ArmMech bouwt zware robotarmen voor lassen, palletiseren en precisiemontage.
+            Hydraulisch gedempt, aangedreven door harmonic drives en gemaakt voor 24/7 productie.
+          </p>
+          <div class="cta reveal">
+            <a class="btn btn--primary" href="#systemen">Bekijk systemen</a>
+            <a class="btn" href="#contact">Plan een demo</a>
+          </div>
+          <dl class="stats reveal">
+            <div><dt>Assen</dt><dd>6</dd></div>
+            <div><dt>Herhaalbaarheid</dt><dd>±0,02<small> mm</small></dd></div>
+            <div><dt>Max. last</dt><dd>200<small> kg</small></dd></div>
+            <div><dt>Bescherming</dt><dd>IP67</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__stage reveal">
+          <span class="stage__tag"><span class="led led--red"></span> CAM-01 · LIVE</span>
+          <canvas id="arm" role="img" aria-label="Interactieve 3D-robotarm die de muisaanwijzer volgt"></canvas>
+          <pre class="stage__hud mono" aria-hidden="true" hidden></pre>
+          <p class="stage__loading mono">Systeem initialiseren…</p>
+          <p class="stage__hint">Beweeg je muis om de arm te sturen · klik om te grijpen</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 SYSTEMEN ===== -->
+    <section class="view" id="systemen" aria-labelledby="sys-title" hidden>
+      <header class="sec-head">
+        <p class="eyebrow reveal"><span class="led"></span> Sectie 02</p>
+        <h2 id="sys-title" class="reveal">Drie systemen. <em>Eén standaard.</em></h2>
+        <p class="lead reveal">Van tafelmodel tot gieterijzwaargewicht — alle modellen delen dezelfde besturing en gewrichtstechniek.</p>
+      </header>
+
+      <div class="grid-3">
+        <article class="plate reveal">
+          <p class="tag">AM-12</p>
+          <h3>Cobalt</h3>
+          <p class="muted">Compact · assemblage &amp; laboratorium</p>
+          <dl class="kv">
+            <div><dt>Bereik</dt><dd>0,9 m</dd></div>
+            <div><dt>Draagvermogen</dt><dd>12 kg</dd></div>
+            <div><dt>Herhaalbaarheid</dt><dd>±0,02 mm</dd></div>
+          </dl>
+          <div class="gauge" style="--v:6%" role="img" aria-label="Draagvermogen 12 van 200 kilogram"><span class="gauge__fill"></span></div>
+          <a class="btn btn--small" href="#contact" data-model="AM-12">Info aanvragen</a>
+        </article>
+
+        <article class="plate plate--hot reveal">
+          <p class="tag">AM-60</p>
+          <h3>Forge</h3>
+          <p class="muted">Allrounder · lassen &amp; machine tending</p>
+          <dl class="kv">
+            <div><dt>Bereik</dt><dd>2,0 m</dd></div>
+            <div><dt>Draagvermogen</dt><dd>60 kg</dd></div>
+            <div><dt>Herhaalbaarheid</dt><dd>±0,04 mm</dd></div>
+          </dl>
+          <div class="gauge" style="--v:30%" role="img" aria-label="Draagvermogen 60 van 200 kilogram"><span class="gauge__fill"></span></div>
+          <a class="btn btn--small btn--primary" href="#contact" data-model="AM-60">Info aanvragen</a>
+        </article>
+
+        <article class="plate reveal">
+          <p class="tag">AM-200</p>
+          <h3>Titan</h3>
+          <p class="muted">Zwaar · palletiseren &amp; gieterij</p>
+          <dl class="kv">
+            <div><dt>Bereik</dt><dd>2,8 m</dd></div>
+            <div><dt>Draagvermogen</dt><dd>200 kg</dd></div>
+            <div><dt>Herhaalbaarheid</dt><dd>±0,06 mm</dd></div>
+          </dl>
+          <div class="gauge" style="--v:100%" role="img" aria-label="Draagvermogen 200 van 200 kilogram"><span class="gauge__fill"></span></div>
+          <a class="btn btn--small" href="#contact" data-model="AM-200">Info aanvragen</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 03 TECHNOLOGIE ===== -->
+    <section class="view" id="technologie" aria-labelledby="tech-title" hidden>
+      <header class="sec-head">
+        <p class="eyebrow reveal"><span class="led"></span> Sectie 03</p>
+        <h2 id="tech-title" class="reveal">De <em>vinylpers.</em></h2>
+        <p class="lead reveal">Een hydraulische platenpers met transferarm: elke LP wordt in 30 seconden geperst. Sleep om te draaien, scroll om te zoomen.</p>
+      </header>
+
+      <div class="tech">
+        <figure class="plate tech__press reveal">
+          <iframe src="press.html?embed" title="3D-model van de ArmMech vinylpers AM-HP 04" loading="lazy"></iframe>
+          <figcaption class="mono">AM-HP 04 · 120 ton · 12" LP · cyclus 30 s · <a href="press.html">volledig scherm →</a></figcaption>
+        </figure>
+
+        <ol class="tech__list">
+          <li class="plate reveal"><span class="num">01</span>
+            <div><h3>Hydraulische persram</h3><p>De ram bouwt tot 1580 psi nominale druk op (max. 2000 psi, 120 ton) en perst de vinylkoek tussen de twee stampers tot een volledige plaat.</p></div></li>
+          <li class="plate reveal"><span class="num">02</span>
+            <div><h3>Stoomverwarmde persplaten</h3><p>Stoom verwarmt de matrijzen, daarna koelt de plaat gecontroleerd af. Een vaste temperatuurcurve geeft elke plaat dezelfde kwaliteit.</p></div></li>
+          <li class="plate reveal"><span class="num">03</span>
+            <div><h3>Transferarm met vacuüm</h3><p>De arm pakt de koek en het etiket op met vacuüm, legt ze in de pers en haalt de geperste plaat er weer uit, zonder aanraking met de hand.</p></div></li>
+          <li class="plate reveal"><span class="num">04</span>
+            <div><h3>Besturing en meting</h3><p>Manometers en een monitor tonen druk, plaattemperatuur en cyclustijd. Een teller houdt het aantal geperste platen bij.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="plate table-wrap reveal">
+        <table class="spec">
+          <caption class="sr">Specificaties van de ArmMech vinylpers</caption>
+          <thead><tr><th></th><th scope="col">AM-HP 04</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Formaat</th><td>12" LP</td></tr>
+            <tr><th scope="row">Perskracht</th><td>120 ton</td></tr>
+            <tr><th scope="row">Nominale druk</th><td>1580 psi</td></tr>
+            <tr><th scope="row">Maximale druk</th><td>2000 psi</td></tr>
+            <tr><th scope="row">Cyclustijd</th><td>30 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== 04 CONTACT ===== -->
+    <section class="view" id="contact" aria-labelledby="contact-title" hidden>
+      <header class="sec-head">
+        <p class="eyebrow reveal"><span class="led"></span> Sectie 04</p>
+        <h2 id="contact-title" class="reveal">Start een <em>verbinding.</em></h2>
+        <p class="lead reveal">Vertel ons wat je moet verplaatsen, lassen of monteren. Wij komen met een voorstel.</p>
+      </header>
+
+      <div class="contact">
+        <aside class="plate contact__info reveal">
+          <h3>Direct contact</h3>
+          <dl class="kv">
+            <div><dt>E-mail</dt><dd>info@armmech.example</dd></div>
+            <div><dt>Telefoon</dt><dd>+31 (0)00 000 00 00</dd></div>
+            <div><dt>Adres</dt><dd>Industrieweg 1<br>0000 AA Stad</dd></div>
+          </dl>
+          <p class="muted">Reactie binnen één werkdag.</p>
+        </aside>
+
+        <form class="plate form reveal" novalidate>
+          <label>Naam<input name="naam" autocomplete="name" required></label>
+          <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+          <label>Model
+            <select name="model" id="model">
+              <option value="">Nog niet zeker</option>
+              <option>AM-12</option>
+              <option>AM-60</option>
+              <option>AM-200</option>
+            </select>
+          </label>
+          <label class="form__wide">Bericht<textarea name="bericht" rows="5" required></textarea></label>
+          <div class="form__wide form__foot">
+            <button class="btn btn--primary" type="submit">Verstuur bericht</button>
+            <p class="form__status mono" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">© ArmMech · Industrial Robotics · Voorbeeldsite</footer>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="scene3d.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
