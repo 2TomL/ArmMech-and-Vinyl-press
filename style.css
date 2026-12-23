@@ -389,7 +389,7 @@ em { font-style: normal; color: var(--green); text-shadow: 0 0 8px #7dffae66; }
 /* ==========================================================
    Animaties
    ========================================================== */
-.view:not([hidden]) .reveal { animation: rise .8s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 80ms + 450ms); }
+.view:not([hidden]) .reveal { animation: rise .8s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 80ms + 450ms); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -407,6 +407,80 @@ em { font-style: normal; color: var(--green); text-shadow: 0 0 8px #7dffae66; }
   60% { transform: translate(-3px, 2px); }
   80% { transform: translate(2px, -1px); }
 }
+
+
+/* ==========================================================
+   3D-reliëf: afgeschuinde randen, gelaagde schaduwen, diepte
+   ========================================================== */
+.view { perspective: 1400px; }
+
+.plate {
+  background:
+    linear-gradient(145deg, #ffb4541c 0, transparent 38%),
+    linear-gradient(#120e06f0, #080705f0);
+  border-color: #ffb45466 #ffb45422 #ffb45414 #ffb45444;
+  box-shadow:
+    inset 1px 1px 0 #ffb4543a,
+    inset -1px -1px 0 #00000099,
+    inset 0 0 22px #00000066,
+    1px 1px 0 #1a1208,
+    3px 4px 0 #0d0a04,
+    6px 10px 14px #000000b0,
+    0 22px 38px -14px #000000d0;
+  transform-style: preserve-3d;
+  transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
+}
+.plate:hover {
+  transform: translateY(-6px) rotateX(2.5deg) rotateY(-1.5deg);
+  box-shadow:
+    inset 1px 1px 0 #ffb45466,
+    inset -1px -1px 0 #00000099,
+    inset 0 0 22px #00000066,
+    1px 1px 0 #1a1208,
+    4px 6px 0 #0d0a04,
+    10px 18px 22px #000000b8,
+    0 34px 50px -14px #000000e0,
+    0 0 26px #ffb45422;
+}
+.plate--hot {
+  box-shadow:
+    inset 1px 1px 0 #ffd89a77,
+    inset -1px -1px 0 #00000099,
+    inset 0 0 26px #ffb4541a,
+    3px 4px 0 #3a2608,
+    6px 10px 14px #000000b0,
+    0 22px 38px -14px #000000d0,
+    0 0 28px #ffb45426;
+}
+.tech__press { transform: none !important; }
+
+/* knoppen: verhoogd, indrukbaar */
+.btn, .panel, .snd {
+  box-shadow: inset 1px 1px 0 #ffb45444, inset -1px -1px 0 #00000088, 0 3px 0 #120d04, 0 5px 8px #000000a0;
+  transition: background .15s, transform .12s, box-shadow .12s;
+}
+.btn:hover, .panel:hover, .snd:hover { transform: translateY(-1px); }
+.btn:active, .panel:active, .snd:active {
+  transform: translateY(3px);
+  box-shadow: inset 1px 1px 0 #00000088, 0 0 0 #000;
+}
+.btn--primary, .panel.is-active, .snd[aria-pressed="true"] {
+  background-image: linear-gradient(#ffffff44, transparent 55%, #00000033);
+  box-shadow: inset 1px 1px 0 #fff6, inset -1px -1px 0 #0006, 0 3px 0 #8a5a14, 0 5px 10px #000000a0;
+}
+.btn--primary:active { box-shadow: inset 1px 1px 0 #0006, 0 0 0 #000; }
+
+.topbar { box-shadow: 0 6px 0 #0a0804, 0 10px 24px #000000cc; }
+.tag { box-shadow: inset 1px 1px 0 #fff5, inset -1px -1px 0 #0004, 2px 3px 0 #6b4510; }
+
+/* verzonken elementen */
+.gauge { box-shadow: inset 0 2px 4px #000000cc, 0 1px 0 #ffb4542a; border: 1px solid #000; }
+.stats { box-shadow: inset 0 0 0 1px #000, 3px 5px 12px #000000a0; }
+.stats div { box-shadow: inset 1px 1px 0 #ffb4541a, inset -1px -1px 0 #00000088; }
+.form input, .form select, .form textarea { box-shadow: inset 0 3px 7px #000000cc, 0 1px 0 #ffb4542a; }
+.hero__stage, .tech__press iframe { box-shadow: inset 0 0 40px #000000aa, 4px 8px 0 #0d0a04, 8px 16px 26px #000000b0; }
+.tech__press iframe { box-shadow: inset 0 0 20px #000000aa; }
+.kv div { border-bottom-style: solid; border-bottom-color: #00000099; box-shadow: 0 1px 0 #ffb45418; }
 
 /* ==========================================================
    Responsive

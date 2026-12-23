@@ -118,14 +118,17 @@
   });
 
   function watchSize(canvas, renderer, onResize) {
+    let lw = 0, lh = 0;
     const apply = () => {
       const w = canvas.clientWidth, h = canvas.clientHeight;
-      if (!w || !h) return;
+      if (!w || !h || (w === lw && h === lh)) return;
+      lw = w; lh = h;
       renderer.setSize(w, h, false);
       onResize(w, h);
     };
     new ResizeObserver(apply).observe(canvas);
     apply();
+    return apply; // ook per frame aanroepen: vangt formaatwijzigingen na het tonen van de sectie
   }
 
   /* ---------------------------------------------------------
@@ -299,7 +302,7 @@
     turret.add(lower);
     const lowerDepth = .34;
     add(armBody(L1, .56, .4, lowerDepth), M.paint, lower);
-    nameplate(lower, L1 * .46, lowerDepth, .46, 'AM-60', 'FORGE');
+    nameplate(lower, L1 * .46, lowerDepth, .46, 'AM-HP 04', 'STANDAARD');
     // kabelgoot langs de bovenzijde
     const hz = x => THREE.MathUtils.lerp(.56, .4, x / L1) / 2 + .03 + .045;
     const hosePts = [.15, .4, .65, .9, 1.05].map(x => new THREE.Vector3(x, hz(x), .2));
@@ -462,7 +465,7 @@
       );
       camera.lookAt(CENTER);
     }
-    watchSize(canvas, renderer, (w, h) => {
+    const syncSize = watchSize(canvas, renderer, (w, h) => {
       camera.aspect = w / h;
       const needH = Math.max(4.5, 4.9 / camera.aspect);
       view.dist = needH / (2 * Math.tan(camera.fov * D2R / 2));
@@ -490,6 +493,7 @@
       const dt = Math.min(.05, (now - last) / 1000);
       last = now;
       if (!isActive() || document.hidden || !canvas.clientWidth) return;
+      syncSize();
       view.px += (ptr.nx - view.px) * (1 - Math.exp(-dt * 2));
       view.py += (ptr.ny - view.py) * (1 - Math.exp(-dt * 2));
       placeCamera();
@@ -592,7 +596,7 @@
       ptr.nx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1.5, 1.5);
       ptr.ny = clamp(-(((e.clientY - r.top) / r.height) * 2 - 1), -1.5, 1.5);
     });
-    watchSize(canvas, renderer, (w, h) => {
+    const syncSize = watchSize(canvas, renderer, (w, h) => {
       camera.aspect = w / h;
       const needW = 5.4;
       const needH = Math.max(3.2, needW / camera.aspect);
@@ -607,6 +611,7 @@
       const dt = Math.min(.05, (now - last) / 1000);
       last = now;
       if (!isActive() || document.hidden || !canvas.clientWidth) return;
+      syncSize();
       if (!reduceMotion()) spin += dt * TAU / 18; // A: 18 s per toer
       gA.rotation.z = spin;
       gB.rotation.z = -spin * A.teeth / B.teeth; // B draait tegengesteld, 2× zo snel
