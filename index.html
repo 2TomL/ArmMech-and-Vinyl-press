@@ -24,7 +24,7 @@
       </span>
     </a>
 
-    <nav class="panel-nav" aria-label="Hoofdnavigatie">
+    <nav class="panel-nav" id="panel-nav" aria-label="Hoofdnavigatie">
       <a class="panel" href="#home" data-view="home">
         <span class="panel__led" aria-hidden="true"></span>
         <span class="panel__label">Home</span>
@@ -55,6 +55,11 @@
     <button class="snd" type="button" aria-pressed="false" title="Geluid aan/uit">
       <span class="snd__icon" aria-hidden="true"></span>
       <span class="sr">Geluid</span>
+    </button>
+
+    <button class="burger" type="button" aria-expanded="false" aria-controls="panel-nav" title="Menu">
+      <span class="burger__bars" aria-hidden="true"></span>
+      <span class="sr">Menu</span>
     </button>
   </header>
 
@@ -98,7 +103,7 @@
           <canvas id="arm" role="img" aria-label="Interactieve 3D-robotarm die de muisaanwijzer volgt"></canvas>
           <pre class="stage__hud mono" aria-hidden="true" hidden></pre>
           <p class="stage__loading mono">Systeem initialiseren…</p>
-          <p class="stage__hint">Beweeg je muis om de arm te sturen · klik om te grijpen</p>
+          <p class="stage__hint"><span class="hint-mouse">Beweeg je muis om de arm te sturen · klik om te grijpen</span><span class="hint-touch">Tik om de arm te laten grijpen</span></p>
         </div>
       </div>
     </section>

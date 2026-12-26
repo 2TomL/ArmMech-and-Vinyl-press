@@ -117,7 +117,9 @@ Optionele Web Audio API:
 
 - **Desktop**: 2-koloms layout (tekst + 3D)
 - **Tablet** (< 980px): 1-koloms stack
-- **Mobile** (< 720px): compact nav (geen brand-tekst), aangepaste grid
+- **Mobile** (< 720px): **hamburgermenu** (knop rechtsboven; sluit bij linkkeuze, Escape of tik buiten de balk), geen brand-tekst, kleiner 3D-beeld
+- **Touch**: het 3D-canvas gebruikt `touch-action: pan-y` zodat de pagina scrollbaar blijft; de hint past zich aan (`hover: none`)
+- Hover-kanteling van kaarten staat uit op mobiel
 
 ## ✅ Validatie & Testing
 

@@ -146,15 +146,30 @@ a { color: inherit; }
 .panel__window {
   position: relative;
   overflow: hidden;
-  min-width: 34px;
+  min-width: 38px;
+  height: 22px;
   display: grid;
   place-items: center;
   font-size: 11px;
   letter-spacing: .06em;
   color: var(--muted);
+  background: #040506;
+  border: 1px solid var(--edge);
+  box-shadow: inset 0 1px 3px #000;
 }
-.panel.is-active .panel__window { color: #120c02; }
-.panel__shutter { display: none; }
+.panel.is-active .panel__window { color: var(--amber); border-color: #120c02; }
+/* luik: rust = bijna open (nummer leesbaar), klik = dicht, actief = helemaal open */
+.panel__shutter {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(#2a2418 0 3px, #1a160d 3px 6px);
+  border-bottom: 2px solid #4a3a1a;
+  transform: translateY(-80%);
+  transition: transform .35s cubic-bezier(.6, 0, .3, 1);
+}
+.panel.is-pending .panel__shutter { transform: translateY(0); transition-duration: .25s; }
+.panel.is-active .panel__shutter { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .panel__shutter { transition: none; } }
 
 /* geluidsknop */
 .snd {
@@ -174,6 +189,35 @@ a { color: inherit; }
 }
 .snd[aria-pressed="true"] { background: var(--amber); color: #120c02; }
 .snd[aria-pressed="true"] .snd__icon { clip-path: polygon(0 35%, 30% 35%, 60% 5%, 60% 95%, 30% 65%, 0 65%, 0 35%, 75% 30%, 85% 30%, 85% 70%, 75% 70%); }
+
+/* hamburgerknop (alleen mobiel zichtbaar) */
+.burger {
+  display: none;
+  flex: none;
+  width: 40px; height: 40px;
+  place-items: center;
+  cursor: pointer;
+  color: var(--amber);
+  background: #0b0a06cc;
+  border: 1px solid var(--edge);
+}
+.burger__bars,
+.burger__bars::before,
+.burger__bars::after {
+  content: "";
+  display: block;
+  width: 18px; height: 2px;
+  background: currentColor;
+  box-shadow: var(--glow);
+  transition: transform .2s, opacity .2s;
+}
+.burger__bars { position: relative; }
+.burger__bars::before, .burger__bars::after { position: absolute; left: 0; }
+.burger__bars::before { top: -6px; }
+.burger__bars::after { top: 6px; }
+.burger[aria-expanded="true"] .burger__bars { background: transparent; box-shadow: none; }
+.burger[aria-expanded="true"] .burger__bars::before { top: 0; transform: rotate(45deg); }
+.burger[aria-expanded="true"] .burger__bars::after { top: 0; transform: rotate(-45deg); }
 
 /* ==========================================================
    Paginawissel (deuren → terminal-overgang)
@@ -314,6 +358,12 @@ em { font-style: normal; color: var(--green); text-shadow: 0 0 8px #7dffae66; }
 .stage__hint { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 10.5px; letter-spacing: .12em; color: var(--muted); pointer-events: none; }
 .stage__hud { position: absolute; top: 14px; left: 16px; z-index: 1; margin: 0; font: 12px/1.35 var(--mono); color: var(--amber); pointer-events: none; white-space: pre; }
 .stage__loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; letter-spacing: .25em; color: var(--muted); pointer-events: none; animation: blink 1.2s steps(2) infinite; }
+
+.hint-touch { display: none; }
+@media (hover: none) {
+  .hint-mouse { display: none; }
+  .hint-touch { display: inline; }
+}
 
 /* ==========================================================
    Systemen
@@ -495,7 +545,31 @@ em { font-style: normal; color: var(--green); text-shadow: 0 0 8px #7dffae66; }
   :root { --nav-h: 62px; }
   .brand__text { display: none; }
   .topbar { gap: .6rem; }
-  .panel-nav { gap: 5px; overflow-x: auto; padding: 4px 2px; scrollbar-width: none; }
+  .topbar .snd { margin-left: auto; }
+  .burger { display: grid; }
+  .panel-nav {
+    position: fixed;
+    inset: var(--nav-h) 0 auto 0;
+    z-index: 49;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 1rem clamp(.75rem, 3vw, 2.5rem) 1.2rem;
+    background: #040506f6;
+    border-bottom: 1px solid var(--edge);
+    box-shadow: 0 14px 24px #000000cc;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .2s, transform .2s, visibility 0s .2s;
+  }
+  body.nav-open .panel-nav { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .panel { height: 46px; font-size: 12px; }
+  .hero__stage { height: 56vh; min-height: 340px; }
+  .hero__stage canvas { touch-action: pan-y; }
+  .stage__hint { font-size: 9.5px; padding: 0 .5rem; }
+  .view { min-height: 100svh; }
+  .plate:hover { transform: none; }
   .panel { min-width: 0; grid-template-columns: auto 1fr; height: 38px; padding: 0 .7rem; font-size: 11px; letter-spacing: .08em; }
   .panel__window { display: none; }
   .form { grid-template-columns: 1fr; }
